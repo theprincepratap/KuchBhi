@@ -1,0 +1,1 @@
+{ "extends": "@kuchbhi/config/tsconfig/library.json", "include": ["src"] }

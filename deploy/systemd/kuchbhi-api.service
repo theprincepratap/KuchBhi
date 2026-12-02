@@ -1,0 +1,16 @@
+# Copy to ~/.config/systemd/user/ (see docs/DEPLOY.md). Runs as your user: no sudo.
+[Unit]
+Description=KuchBhi API
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/KUCHBHI_DIR/apps/api
+Environment=NODE_ENV=production
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/env node --env-file=../../.env dist/server.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

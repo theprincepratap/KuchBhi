@@ -1,0 +1,40 @@
+{
+  "name": "@kuchbhi/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build && node scripts/copy-standalone-assets.mjs",
+    "start": "node .next/standalone/apps/web/server.js",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:e2e": "pnpm --filter @kuchbhi/api build && pnpm --filter @kuchbhi/api e2e:setup && next build && node scripts/copy-standalone-assets.mjs && playwright test"
+  },
+  "dependencies": {
+    "@kuchbhi/types": "workspace:*",
+    "@kuchbhi/ui": "workspace:*",
+    "@tanstack/react-query": "^5.108.4",
+    "framer-motion": "^14.14.0",
+    "hls.js": "^1.7.4",
+    "lucide-react": "^1.85.0",
+    "next": "^16.4.6",
+    "next-themes": "^0.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@kuchbhi/config": "workspace:*",
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "6.0.3"
+  }
+}

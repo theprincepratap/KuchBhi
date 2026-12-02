@@ -1,0 +1,19 @@
+# Copy to ~/.config/systemd/user/ (see docs/DEPLOY.md). Runs as your user: no sudo.
+[Unit]
+Description=KuchBhi web
+After=kuchbhi-api.service
+Wants=kuchbhi-api.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/KUCHBHI_DIR/apps/web
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOSTNAME=0.0.0.0
+Environment=API_INTERNAL_URL=http://127.0.0.1:4000
+ExecStart=/usr/bin/env node .next/standalone/apps/web/server.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

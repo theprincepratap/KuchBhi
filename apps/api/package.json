@@ -1,0 +1,39 @@
+{
+  "name": "@kuchbhi/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env src/server.ts",
+    "build": "tsup",
+    "start": "node dist/server.js",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:seed": "tsx --env-file-if-exists=../../.env src/db/seed/index.ts",
+    "admin:create": "tsx --env-file-if-exists=../../.env src/scripts/create-admin.ts",
+    "e2e:setup": "tsx --env-file-if-exists=../../.env src/scripts/e2e-setup.ts"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/helmet": "^13.2.0",
+    "@fastify/rate-limit": "^11.3.0",
+    "@fastify/sensible": "^6.0.8",
+    "@kuchbhi/types": "workspace:*",
+    "fastify": "^5.12.8",
+    "ioredis": "^6.1.0",
+    "mongoose": "^9.13.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@kuchbhi/config": "workspace:*",
+    "@types/node": "^24.19.4",
+    "eslint": "^9.39.5",
+    "pino-pretty": "^13.2.0",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
