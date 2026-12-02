@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { AppHeader } from '@/components/browse/app-header';
+import { AdultLink } from '@/components/browse/adult-link';
+import { adultState } from '@/lib/adult';
 import { BrowseShell } from '@/components/browse/browse-shell';
 import { Hero } from '@/components/browse/hero';
 import { Row } from '@/components/browse/row';
@@ -67,7 +69,40 @@ export default async function CategoryPage({
   try {
     page = await serverApi<PageData>(`/v1/categories/${encodeURIComponent(slug)}/page`);
   } catch (err) {
-    if (err instanceof ServerApiError && err.status === 404) notFound();
+    if (err instanceof ServerApiError && err.status === 404) {
+      // The 18+ category is hidden until unlocked: offer to unlock (or set up) instead of a 404.
+      const adult = slug === 'adult' ? adultState(me) : null;
+      if (adult && adult !== 'unlocked') {
+        return (
+          <BrowseShell lists={lists} autoplay={autoplay}>
+            <AppHeader me={me} />
+            <main id="main" className="grid min-h-dvh place-items-center px-4 text-center">
+              <div className="max-w-md">
+                <p className="text-6xl" aria-hidden>
+                  🔞
+                </p>
+                <h1 className="mt-4 font-display text-3xl font-bold">
+                  18+ is {adult === 'locked' ? 'locked' : 'not set up'}
+                </h1>
+                <p className="mt-2 text-muted-foreground">
+                  {adult === 'locked'
+                    ? 'Enter your 18+ PIN to open it. It locks again after an hour or when you switch profiles.'
+                    : 'Turn on the 18+ section for this profile and choose a PIN that only you know.'}
+                </p>
+                <AdultLink
+                  state={adult}
+                  profileId={me.profile.id}
+                  className="mt-6 inline-flex rounded-md bg-white px-5 py-2.5 font-semibold text-black"
+                >
+                  {adult === 'locked' ? 'Enter PIN' : 'Set it up'}
+                </AdultLink>
+              </div>
+            </main>
+          </BrowseShell>
+        );
+      }
+      notFound();
+    }
     throw err;
   }
 

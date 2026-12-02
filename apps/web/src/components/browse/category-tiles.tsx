@@ -14,8 +14,11 @@ export function CategoryTiles({
   categories,
   adultLocked,
   adultUnlocked,
+  adultSetupHref,
   layout = 'grid',
 }: {
+  /** Profile may use 18+ but hasn't switched it on: show a tile leading to the setting. */
+  adultSetupHref?: string | null;
   layout?: 'grid' | 'row';
   categories: Pick<
     ApiCategory,
@@ -100,6 +103,26 @@ export function CategoryTiles({
             )}
           </motion.li>
         ))}
+        {adultSetupHref && (
+          <li>
+            <Link
+              data-card
+              href={adultSetupHref}
+              className={`${tile} bg-gradient-to-br from-zinc-800 to-zinc-900`}
+            >
+              <span
+                aria-hidden
+                className="absolute -top-3 -right-2 text-7xl opacity-20 sm:text-8xl"
+              >
+                🔞
+              </span>
+              <span className="flex items-center gap-2 text-lg font-bold sm:text-xl">18+</span>
+              <span className="mt-0.5 hidden text-sm text-white/70 sm:block">
+                Not set up. Tap to turn it on with a PIN.
+              </span>
+            </Link>
+          </li>
+        )}
         {adultLocked && (
           <li>
             <button

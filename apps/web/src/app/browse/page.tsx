@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { AppHeader } from '@/components/browse/app-header';
 import { BrowseShell } from '@/components/browse/browse-shell';
+import { adultState } from '@/lib/adult';
 import { CategoryTiles } from '@/components/browse/category-tiles';
 import { Hero } from '@/components/browse/hero';
 import { Row } from '@/components/browse/row';
@@ -19,8 +20,8 @@ export default async function BrowsePage() {
   const categories = [...home.categories].sort(
     (a, b) => Number(fav.has(b.slug)) - Number(fav.has(a.slug)),
   );
-  const adultLocked =
-    me.user.adultConfirmed && profile.adultEnabled && !profile.isKids && !me.adultUnlocked;
+  const adult = adultState(me);
+  const adultLocked = adult === 'locked';
 
   const question = (
     <div className="pb-6">
@@ -31,6 +32,7 @@ export default async function BrowsePage() {
         layout="row"
         categories={categories}
         adultLocked={adultLocked}
+        adultSetupHref={adult === 'setup' ? `/profiles/${profile.id}/edit#adult` : null}
         adultUnlocked={me.adultUnlocked}
       />
     </div>

@@ -182,7 +182,7 @@ export function ProfileForm({
             <>
               <Row
                 title={
-                  <span className="flex items-center gap-2">
+                  <span id="adult" className="flex scroll-mt-28 items-center gap-2">
                     <ShieldAlert className="size-4 text-rose-400" /> 18+ section
                   </span>
                 }

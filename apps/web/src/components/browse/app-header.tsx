@@ -4,6 +4,8 @@ import { Logo } from '@kuchbhi/ui';
 import { cn } from '@kuchbhi/ui';
 import {
   Bookmark,
+  Lock,
+  ShieldAlert,
   ChevronDown,
   Clapperboard,
   Home,
@@ -18,6 +20,8 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Avatar } from '@/components/common/avatar';
+import { adultState } from '@/lib/adult';
+import { AdultLink } from './adult-link';
 import { NotificationsBell } from './notifications-bell';
 import { api } from '@/lib/api-client';
 import type { Me } from '@/lib/api-types';
@@ -29,6 +33,7 @@ export function AppHeader({ me }: { me: Me & { profile: NonNullable<Me['profile'
   const menuRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const kids = me.profile.isKids;
+  const adult = adultState(me);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -141,6 +146,24 @@ export function AppHeader({ me }: { me: Me & { profile: NonNullable<Me['profile'
                 {n.label}
               </Link>
             ))}
+            {adult && (
+              <AdultLink
+                state={adult}
+                profileId={me.profile.id}
+                className={cn(
+                  'flex shrink-0 items-center gap-1 py-1 transition-colors hover:text-foreground',
+                  pathname === '/category/adult'
+                    ? 'font-semibold text-foreground'
+                    : 'text-rose-300',
+                )}
+              >
+                {adult === 'locked' && <Lock className="size-3.5" aria-hidden />}
+                18+
+                {adult === 'setup' && (
+                  <span className="text-[10px] text-muted-foreground">(set up)</span>
+                )}
+              </AdultLink>
+            )}
           </nav>
           <span className="flex-1 md:hidden" aria-hidden />
           {kids && (
@@ -184,6 +207,17 @@ export function AppHeader({ me }: { me: Me & { profile: NonNullable<Me['profile'
                   {me.profile.name}
                   {kids && ' · Kids'}
                 </p>
+                {adult && (
+                  <AdultLink
+                    state={adult}
+                    profileId={me.profile.id}
+                    role="menuitem"
+                    className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-rose-300 hover:bg-muted [&_svg]:size-4"
+                  >
+                    <ShieldAlert /> 18+{' '}
+                    {adult === 'locked' ? '(locked)' : adult === 'setup' ? '(set up)' : ''}
+                  </AdultLink>
+                )}
                 <MenuLink href="/profiles" icon={<Users />}>
                   Switch profile
                 </MenuLink>
