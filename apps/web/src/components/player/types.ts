@@ -12,7 +12,7 @@ export interface PlayInfo {
   };
   episode: { season: number; number: number; name: string } | null;
   next: { season: number; number: number; name: string; stillUrl: string | null } | null;
-  source: { mode: 'direct' | 'hls'; url: string };
+  source: { mode: 'direct' | 'hls' | 'embed'; url: string };
   durationSec: number;
   quality: string;
   qualities: { id: string; label: string }[];

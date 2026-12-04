@@ -37,6 +37,7 @@ const schema = z.object({
   TMDB_API_READ_TOKEN: z.string().optional(),
   TMDB_API_KEY: z.string().optional(),
   TMDB_API_BASE: z.string().default('https://api.tmdb.org/3'),
+  PEACHIFY_LICENSE_STATUS: z.enum(['OWNED', 'LICENSED', 'PENDING']).default('PENDING'),
   OMDB_API_KEY: z.string().optional(),
   MUX_TOKEN_ID: z.string().optional(),
   MUX_TOKEN_SECRET: z.string().optional(),

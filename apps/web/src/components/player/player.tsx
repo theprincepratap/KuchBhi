@@ -176,7 +176,7 @@ export function Player({ initial }: { initial: PlayInfo }) {
   const save = useCallback(
     (keepalive = false) => {
       const v = video.current;
-      if (info.live || !info.title.id) return;
+      if (info.live || info.source.mode === 'embed' || !info.title.id) return;
       if (!v || !Number.isFinite(v.currentTime) || v.currentTime < 5) return;
       const body = JSON.stringify({
         titleId: info.title.id,
@@ -197,7 +197,15 @@ export function Player({ initial }: { initial: PlayInfo }) {
         void api('/progress', { method: 'PUT', body: JSON.parse(body) }).catch(() => undefined);
       }
     },
-    [info.live, info.title.id, info.episode, info.markers.creditsStart, info.durationSec, duration],
+    [
+      info.live,
+      info.source.mode,
+      info.title.id,
+      info.episode,
+      info.markers.creditsStart,
+      info.durationSec,
+      duration,
+    ],
   );
 
   useEffect(() => {
@@ -391,6 +399,32 @@ export function Player({ initial }: { initial: PlayInfo }) {
   const pct = duration ? (time / duration) * 100 : 0;
   const bufPct = duration ? (buffered / duration) * 100 : 0;
   const VolIcon = muted || volume === 0 ? VolumeX : volume < 0.5 ? Volume1 : Volume2;
+
+  if (info.source.mode === 'embed') {
+    return (
+      <div ref={wrap} className="fixed inset-0 z-50 bg-black text-white">
+        <iframe
+          src={info.source.url}
+          title={heading}
+          allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+          className="absolute inset-0 h-full w-full border-0"
+        />
+        <div className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-black/80 to-transparent p-4 sm:p-6">
+          <button
+            type="button"
+            onClick={() => (history.length > 1 ? router.back() : router.push('/browse'))}
+            aria-label="Back"
+            className="pointer-events-auto rounded-full p-2 hover:bg-white/10"
+          >
+            <ArrowLeft className="size-7" />
+          </button>
+          <span className="ml-3 align-middle text-lg font-bold sm:text-xl">{heading}</span>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

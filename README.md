@@ -90,6 +90,9 @@ category (`movies/`, `web-series/`, `anime/`, `kids/`, `adult/`…). The API sca
 Maturity: `kids/` makes a title KIDS and `adult/` makes it 18+; everything else takes the certificate
 (never KIDS or 18+ automatically). Files in `adult/` are never sent to any outside service.
 TMDB discover rows exclude erotic keywords that TMDB's `include_adult=false` misses.
+Movie titles with a TMDB ID can use Peachify embeds when `PEACHIFY_LICENSE_STATUS` is set to
+`LICENSED` or `OWNED`. It defaults to `PENDING`, which keeps the provider disabled until the
+operator confirms the required rights.
 
 ## Content providers and licensing
 
